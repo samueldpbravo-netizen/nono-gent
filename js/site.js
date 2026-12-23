@@ -3,10 +3,10 @@
   "use strict";
   var K = window.Kit, $ = K.$, $$ = K.$$, d = document;
 
-  /* laadscherm: het logo wordt geschreven en schuift daarna naar zijn plaats op de muur */
-  Laad({ duur: 1800, weg: 980,
+  /* laadscherm: het logo wordt geschreven en schuift daarna naar zijn plaats op de muur in de foto */
+  Laad({ duur: 1800, weg: 1500,
     teken: function (v, s, b) { var w = [[0, .1], [.09, .4], [.38, .56], [.54, .63], [.62, .86], [.84, 1]]; $$("[data-haal]", b).forEach(function (h, i) { var q = Laad.deel(v, w[i][0], w[i][1]); h.style.strokeDashoffset = 1 - q; h.style.opacity = q > 0 ? 1 : 0; }); },
-    open: function (b) { var a = $(".schrijf", b), r = a.getBoundingClientRect(), z = $(".muurlogo").getBoundingClientRect(); a.getBoundingClientRect(); a.style.transform = "translate(" + (z.left - r.left) + "px," + (z.top - r.top) + "px) scale(" + z.width / r.width + ")"; } });
+    open: function (b) { var a = $(".schrijf", b), r = a.getBoundingClientRect(), z = $(".muurlogo").getBoundingClientRect(), k = z.width / (r.width * 1823.2 / 1890); a.style.transform = "translate(" + (z.left - r.left - r.width * 29.54 / 1890 * k) + "px," + (z.top - r.top - r.height * 24.18 / 450 * k) + "px) scale(" + k + ")"; } });
 
   /* taal */
   var taal = "nl", knop = d.createElement("button"); knop.type = "button"; knop.className = "taal"; knop.textContent = "EN"; knop.setAttribute("aria-label", "Read this page in English"); $(".top .rij").appendChild(knop);
